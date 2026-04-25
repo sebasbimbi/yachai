@@ -137,16 +137,18 @@ export default function HomePage() {
 
   const totalDoneAgents = Object.values(statuses).filter((s) => s === "done").length;
 
-  const showShader = !result;
-
   return (
     <>
-      {showShader && (
-        <div className="shader-bg no-print" aria-hidden="true">
-          <ShaderEffect />
-        </div>
-      )}
-      <div className="shader-veil no-print" aria-hidden="true" />
+      <div className="shader-bg no-print" aria-hidden="true">
+        <ShaderEffect />
+      </div>
+      <div
+        className={[
+          "shader-veil no-print",
+          result ? "shader-veil--reading" : "",
+        ].join(" ")}
+        aria-hidden="true"
+      />
 
       <main className="relative z-10 max-w-6xl mx-auto px-4 md:px-6 py-8 md:py-12 space-y-10">
       <Header mockMode={mockMode} />

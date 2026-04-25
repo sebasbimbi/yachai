@@ -37,6 +37,18 @@ html, body {
     rgba(0, 0, 0, 0.78) 60%,
     rgba(0, 0, 0, 0.9) 100%
   );
+  transition: background 0.6s ease;
+}
+/* Modo lectura: cuando la ficha está en pantalla, el velo se densifica
+   para que la animación quede como atmósfera tenue sin competir con el
+   texto largo de la sesión. */
+.shader-veil--reading {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.82) 0%,
+    rgba(0, 0, 0, 0.92) 60%,
+    rgba(0, 0, 0, 0.97) 100%
+  );
 }
 @media print {
   .shader-bg, .shader-veil { display: none !important; }
