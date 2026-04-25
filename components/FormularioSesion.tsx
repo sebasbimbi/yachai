@@ -31,6 +31,15 @@ const DEMO_PRESET: InputDocente = {
     "Comunidad rural ganadera de la sierra de Cajamarca, ~3,200 msnm. Cría de vacunos y ovinos, cultivo de papa y cebada. Río cercano y manantiales estacionales.",
   notasEstudiantes:
     "Juan (1°): buena observación, le cuesta escribir. María (3°): le gusta dibujar, tímida al hablar. Luis (6°): pregunta mucho, llega cansado por trabajo en chacra.",
+  ugel: "",
+  institucionEducativa: "",
+  docente: "",
+  numeroSesion: "",
+  semana: "",
+  unidad: "",
+  duracionMinutos: 90,
+  lugar: "",
+  fecha: "",
 };
 
 interface Props {
@@ -45,6 +54,16 @@ export default function FormularioSesion({ loading, onGenerate }: Props) {
   const [ciclos, setCiclos] = useState<Ciclo[]>(DEMO_PRESET.ciclos);
   const [contextoTerritorial, setContexto] = useState(DEMO_PRESET.contextoTerritorial);
   const [notasEstudiantes, setNotas] = useState(DEMO_PRESET.notasEstudiantes);
+  const [showDatos, setShowDatos] = useState(false);
+  const [ugel, setUgel] = useState(DEMO_PRESET.ugel ?? "");
+  const [institucionEducativa, setIE] = useState(DEMO_PRESET.institucionEducativa ?? "");
+  const [docente, setDocente] = useState(DEMO_PRESET.docente ?? "");
+  const [numeroSesion, setNumeroSesion] = useState(DEMO_PRESET.numeroSesion ?? "");
+  const [semana, setSemana] = useState(DEMO_PRESET.semana ?? "");
+  const [unidad, setUnidad] = useState(DEMO_PRESET.unidad ?? "");
+  const [duracionMinutos, setDuracion] = useState<number>(DEMO_PRESET.duracionMinutos ?? 90);
+  const [lugar, setLugar] = useState(DEMO_PRESET.lugar ?? "");
+  const [fecha, setFecha] = useState(DEMO_PRESET.fecha ?? "");
 
   const toggleCiclo = (c: Ciclo) =>
     setCiclos((prev) =>
@@ -62,6 +81,15 @@ export default function FormularioSesion({ loading, onGenerate }: Props) {
       ciclos,
       contextoTerritorial: contextoTerritorial.trim(),
       notasEstudiantes: notasEstudiantes.trim(),
+      ugel: ugel.trim() || undefined,
+      institucionEducativa: institucionEducativa.trim() || undefined,
+      docente: docente.trim() || undefined,
+      numeroSesion: numeroSesion.trim() || undefined,
+      semana: semana.trim() || undefined,
+      unidad: unidad.trim() || undefined,
+      duracionMinutos: Number.isFinite(duracionMinutos) ? duracionMinutos : undefined,
+      lugar: lugar.trim() || undefined,
+      fecha: fecha.trim() || undefined,
     });
   };
 
@@ -207,6 +235,120 @@ export default function FormularioSesion({ loading, onGenerate }: Props) {
           disabled={loading}
         />
       </Field>
+
+      <div className="space-y-3">
+        <button
+          type="button"
+          onClick={() => setShowDatos((v) => !v)}
+          className="text-sm font-medium flex items-center gap-2"
+          style={{ color: "#27F3A9" }}
+          aria-expanded={showDatos}
+          disabled={loading}
+        >
+          <span>{showDatos ? "▾" : "▸"}</span>
+          Datos institucionales (opcional)
+          <span style={{ color: "#9ca3af", fontWeight: 400 }}>
+            — encabezado oficial MINEDU
+          </span>
+        </button>
+
+        {showDatos && (
+          <div className="grid md:grid-cols-2 gap-4 pt-1">
+            <Field label="UGEL" hint="Unidad de Gestión Educativa Local.">
+              <input
+                type="text"
+                value={ugel}
+                onChange={(e) => setUgel(e.target.value)}
+                placeholder="Ej: Contamana"
+                className="yachai-input"
+                disabled={loading}
+              />
+            </Field>
+            <Field label="Institución Educativa">
+              <input
+                type="text"
+                value={institucionEducativa}
+                onChange={(e) => setIE(e.target.value)}
+                placeholder="Ej: N° 64261"
+                className="yachai-input"
+                disabled={loading}
+              />
+            </Field>
+            <Field label="Docente">
+              <input
+                type="text"
+                value={docente}
+                onChange={(e) => setDocente(e.target.value)}
+                placeholder="Nombre y apellidos"
+                className="yachai-input"
+                disabled={loading}
+              />
+            </Field>
+            <Field label="N° de sesión">
+              <input
+                type="text"
+                value={numeroSesion}
+                onChange={(e) => setNumeroSesion(e.target.value)}
+                placeholder="Ej: 1"
+                className="yachai-input"
+                disabled={loading}
+              />
+            </Field>
+            <Field label="Semana">
+              <input
+                type="text"
+                value={semana}
+                onChange={(e) => setSemana(e.target.value)}
+                placeholder="Ej: 2"
+                className="yachai-input"
+                disabled={loading}
+              />
+            </Field>
+            <Field label="Unidad">
+              <input
+                type="text"
+                value={unidad}
+                onChange={(e) => setUnidad(e.target.value)}
+                placeholder="Ej: 1"
+                className="yachai-input"
+                disabled={loading}
+              />
+            </Field>
+            <Field label="Duración (minutos)">
+              <input
+                type="number"
+                min={30}
+                max={240}
+                step={5}
+                value={duracionMinutos}
+                onChange={(e) => setDuracion(Number(e.target.value))}
+                className="yachai-input"
+                disabled={loading}
+              />
+            </Field>
+            <Field label="Lugar">
+              <input
+                type="text"
+                value={lugar}
+                onChange={(e) => setLugar(e.target.value)}
+                placeholder="Ej: Orellana"
+                className="yachai-input"
+                disabled={loading}
+              />
+            </Field>
+            <Field label="Fecha">
+              <input
+                type="text"
+                value={fecha}
+                onChange={(e) => setFecha(e.target.value)}
+                placeholder="Ej: 07 de abril del 2024"
+                className="yachai-input"
+                disabled={loading}
+              />
+            </Field>
+          </div>
+        )}
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
         <p className="text-xs" style={{ color: "#9ca3af" }}>

@@ -26,6 +26,17 @@ export interface InputDocente {
   notasEstudiantes: string;
   incluirNEE?: boolean;
   tipoNEE?: TipoNEE[];
+  // Datos institucionales (opcionales — alimentan el encabezado y el footer
+  // de la ficha oficial MINEDU que produce el Agente 4).
+  ugel?: string;
+  institucionEducativa?: string;
+  docente?: string;
+  numeroSesion?: string;
+  semana?: string;
+  unidad?: string;
+  duracionMinutos?: number;
+  lugar?: string;
+  fecha?: string;
 }
 
 export interface NivelesDeLogro {

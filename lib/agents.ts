@@ -27,7 +27,10 @@ export type StageEvent =
   | { stage: AgentStage; status: "done"; data: unknown }
   | { stage: AgentStage; status: "error"; error: string };
 
+const NO_DATA = "(no proporcionado — el Agente 4 debe omitir o usar un placeholder neutro)";
+
 function inputBase(input: InputDocente) {
+  const duracion = input.duracionMinutos ?? 90;
   return {
     area: input.area,
     tema: input.tema,
@@ -35,6 +38,15 @@ function inputBase(input: InputDocente) {
     ciclos: input.ciclos.join(", "),
     contextoTerritorial: input.contextoTerritorial,
     notasEstudiantes: input.notasEstudiantes || "(no se proporcionaron notas específicas)",
+    ugel: input.ugel || NO_DATA,
+    institucionEducativa: input.institucionEducativa || NO_DATA,
+    docente: input.docente || NO_DATA,
+    numeroSesion: input.numeroSesion || NO_DATA,
+    semana: input.semana || NO_DATA,
+    unidad: input.unidad || NO_DATA,
+    duracionMinutos: String(duracion),
+    lugar: input.lugar || NO_DATA,
+    fecha: input.fecha || NO_DATA,
   };
 }
 

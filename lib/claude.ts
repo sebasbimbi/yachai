@@ -144,6 +144,15 @@ export interface SesionInputBase extends Record<string, string> {
   ciclos: string;
   contextoTerritorial: string;
   notasEstudiantes: string;
+  ugel: string;
+  institucionEducativa: string;
+  docente: string;
+  numeroSesion: string;
+  semana: string;
+  unidad: string;
+  duracionMinutos: string;
+  lugar: string;
+  fecha: string;
 }
 
 export async function runAgent1Investigador(input: SesionInputBase) {

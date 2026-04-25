@@ -18,39 +18,45 @@ const AGENTS: AgentMeta[] = [
     icon: "search",
     title: "Investigador Curricular",
     subtitle: "Consulta el CNEB oficial",
-    workingMessage: "Buscando competencias y desempeños por ciclo...",
+    workingMessage: "Buscando competencias y desempeños…",
   },
   {
     stage: "verificador",
     icon: "shield-check",
     title: "Verificador Pedagógico",
-    subtitle: "Genera criterios observables y diferenciados",
-    workingMessage: "Construyendo criterios observables por ciclo...",
+    subtitle: "Criterios observables por ciclo",
+    workingMessage: "Construyendo criterios por ciclo…",
   },
   {
     stage: "disenador",
     icon: "pen-ruler",
     title: "Diseñador de Sesión",
     subtitle: "Contextualiza al territorio rural",
-    workingMessage: "Diseñando la secuencia didáctica diferenciada...",
+    workingMessage: "Diseñando la secuencia didáctica…",
   },
   {
     stage: "reportero",
     icon: "file-text",
     title: "Reportero",
     subtitle: "Compila la ficha imprimible",
-    workingMessage: "Compilando la ficha lista para el aula...",
+    workingMessage: "Compilando la ficha para el aula…",
   },
 ];
 
+// Neutrales tintados al hue brand (chroma ~0.008 hacia verde).
+const NEUTRAL_TITLE_IDLE = "#c5d4cd";
+const NEUTRAL_SUBTLE = "#8a9994";
+const BRAND_GREEN = "#27F3A9";
+const ERROR_TINT = "#fecaca";
+
 function AgentIcon({ name, color }: { name: IconName; color: string }) {
   const common = {
-    width: 28,
-    height: 28,
+    width: 26,
+    height: 26,
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: color,
-    strokeWidth: 1.6,
+    strokeWidth: 1.75,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
@@ -92,13 +98,31 @@ function AgentIcon({ name, color }: { name: IconName; color: string }) {
   }
 }
 
+function CheckIcon({ color = BRAND_GREEN }: { color?: string }) {
+  return (
+    <svg
+      width={13}
+      height={13}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={2.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m4 12 5 5L20 6" />
+    </svg>
+  );
+}
+
 interface Props {
   statuses: Record<AgentStage, StageStatus>;
 }
 
 export default function AgentCards({ statuses }: Props) {
   return (
-    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
       {AGENTS.map((agent, idx) => (
         <Card
           key={agent.stage}
@@ -126,7 +150,7 @@ function Card({
   return (
     <div
       className={[
-        "relative rounded-2xl p-5 transition-all duration-300",
+        "relative rounded-2xl p-5 h-full flex flex-col transition-all duration-300",
         status === "working" ? "yachai-working" : "",
       ].join(" ")}
       style={styles.container}
@@ -134,10 +158,12 @@ function Card({
     >
       {isCore && (
         <span
-          className="absolute -top-2.5 right-3 text-[10px] uppercase tracking-wide font-semibold px-2 py-0.5 rounded-full"
+          className="absolute top-3 right-3 text-[9px] font-semibold px-1.5 py-0.5 rounded uppercase"
           style={{
-            background: "#27F3A9",
-            color: "#000",
+            background: "rgba(39, 243, 169, 0.10)",
+            color: BRAND_GREEN,
+            letterSpacing: "0.1em",
+            lineHeight: 1.2,
           }}
         >
           Núcleo
@@ -162,32 +188,46 @@ function Card({
         >
           <AgentIcon
             name={agent.icon}
-            color={status === "idle" ? "#9ca3af" : "#27F3A9"}
+            color={status === "idle" ? NEUTRAL_SUBTLE : BRAND_GREEN}
           />
         </div>
         <div className="flex-1 min-w-0">
           <div
-            className="flex items-center gap-2 text-[11px] font-semibold mb-0.5 uppercase tracking-wider"
-            style={{ color: styles.meta }}
+            className="text-[10px] font-semibold uppercase tracking-[0.12em]"
+            style={{ color: NEUTRAL_SUBTLE }}
           >
-            <span>Agente {number}</span>
-            <span className="ml-auto">{statusLabel(status)}</span>
+            Agente {number}
           </div>
+          {/* Reserva 2 líneas de altura para que la fila quede pareja
+              aunque solo el título "Verificador Pedagógico" wrappee. */}
           <h3
-            className="text-base font-semibold leading-tight"
-            style={{ color: styles.title }}
+            className="text-base font-semibold leading-snug mt-0.5"
+            style={{
+              color: styles.title,
+              minHeight: "2.6em",
+            }}
           >
             {agent.title}
           </h3>
-          <p className="text-xs mt-0.5" style={{ color: "#9ca3af" }}>
+          <p
+            className="text-xs mt-1 leading-snug"
+            style={{ color: NEUTRAL_SUBTLE, minHeight: "2.4em" }}
+          >
             {agent.subtitle}
           </p>
         </div>
       </div>
 
-      <div className="mt-4 min-h-[28px]">
+      {/* Status row — fuente única de "estado". */}
+      <div
+        className="mt-4 pt-3 border-t"
+        style={{ borderColor: "#1a2520" }}
+      >
         {status === "idle" && (
-          <p className="text-xs" style={{ color: "#9ca3af" }}>
+          <p
+            className="text-xs font-medium"
+            style={{ color: NEUTRAL_SUBTLE }}
+          >
             En espera
           </p>
         )}
@@ -195,7 +235,7 @@ function Card({
           <>
             <p
               className="text-xs font-medium mb-1.5"
-              style={{ color: "#27F3A9" }}
+              style={{ color: BRAND_GREEN }}
             >
               {agent.workingMessage}
             </p>
@@ -209,14 +249,18 @@ function Card({
         )}
         {status === "done" && (
           <p
-            className="text-xs font-medium"
-            style={{ color: "#27F3A9" }}
+            className="text-xs font-medium inline-flex items-center gap-1.5"
+            style={{ color: BRAND_GREEN }}
           >
-            Listo ✓
+            <CheckIcon />
+            <span>Completado</span>
           </p>
         )}
         {status === "error" && (
-          <p className="text-xs font-medium" style={{ color: "#fecaca" }}>
+          <p
+            className="text-xs font-medium"
+            style={{ color: ERROR_TINT }}
+          >
             Error, reintenta
           </p>
         )}
@@ -225,19 +269,9 @@ function Card({
   );
 }
 
-function statusLabel(status: StageStatus): string {
-  switch (status) {
-    case "idle":    return "En espera";
-    case "working": return "Trabajando";
-    case "done":    return "Completado";
-    case "error":   return "Error";
-  }
-}
-
 interface Styles {
   container: React.CSSProperties;
   title: string;
-  meta: string;
 }
 
 function stylesFor(status: StageStatus): Styles {
@@ -249,8 +283,7 @@ function stylesFor(status: StageStatus): Styles {
           outline: "1px solid #30463C",
           outlineOffset: -1,
         },
-        title: "#cbd5e1",
-        meta: "#9ca3af",
+        title: NEUTRAL_TITLE_IDLE,
       };
     case "working":
       return {
@@ -260,18 +293,16 @@ function stylesFor(status: StageStatus): Styles {
           outlineOffset: -1,
           boxShadow: "0px 6px 28px 6px rgba(39, 243, 169, 0.18)",
         },
-        title: "#27F3A9",
-        meta: "#27F3A9",
+        title: BRAND_GREEN,
       };
     case "done":
       return {
         container: {
           background: "rgba(39, 243, 169, 0.04)",
-          outline: "1px solid rgba(39, 243, 169, 0.6)",
+          outline: "1px solid rgba(39, 243, 169, 0.45)",
           outlineOffset: -1,
         },
         title: "#fff",
-        meta: "#27F3A9",
       };
     case "error":
       return {
@@ -280,8 +311,7 @@ function stylesFor(status: StageStatus): Styles {
           outline: "1px solid rgba(244, 63, 94, 0.6)",
           outlineOffset: -1,
         },
-        title: "#fecaca",
-        meta: "#fecaca",
+        title: ERROR_TINT,
       };
   }
 }
