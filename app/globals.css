@@ -1,0 +1,312 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: #000;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Shader background — capa fija detrás de todo el contenido */
+.shader-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.shader-bg > * {
+  width: 100%;
+  height: 100%;
+}
+/* Velo oscuro encima del shader para preservar legibilidad sin matarlo */
+.shader-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.78) 60%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+}
+@media print {
+  .shader-bg, .shader-veil { display: none !important; }
+}
+
+/* Wordmark sólido — el gradient text está en la lista de bans del design skill. */
+.yachai-wordmark {
+  color: #ffffff;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+/* Animación working state — verde acento */
+@keyframes yachai-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.85; transform: scale(1.015); }
+}
+
+.yachai-working {
+  animation: yachai-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes yachai-progress {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.yachai-progress-bar {
+  background: linear-gradient(
+    90deg,
+    rgba(39, 243, 169, 0.3) 0%,
+    rgba(39, 243, 169, 0.95) 50%,
+    rgba(39, 243, 169, 0.3) 100%
+  );
+  background-size: 200% 100%;
+  animation: yachai-progress 1.6s linear infinite;
+}
+
+/* Inputs unificados del design system (app dark) */
+.yachai-input {
+  width: 100%;
+  min-height: 44px;
+  background: #0a0a0a;
+  border: 1px solid #30463C;
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  color: #ffffff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.yachai-input::placeholder {
+  color: #9ca3af;
+  opacity: 0.6;
+}
+.yachai-input:focus-visible {
+  outline: none;
+  border-color: #27F3A9;
+  box-shadow: 0 0 0 3px rgba(39, 243, 169, 0.18);
+}
+.yachai-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* CTA primario — glow reservado a hover/focus, no permanente. */
+.yachai-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 28px;
+  background: #0a0a0a;
+  border-radius: 8px;
+  outline: 1px solid #30463C;
+  outline-offset: -1px;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.2s, box-shadow 0.2s, outline-color 0.2s, background 0.2s;
+}
+.yachai-cta:hover:not(:disabled) {
+  outline-color: #27F3A9;
+  background: rgba(39, 243, 169, 0.06);
+  box-shadow: 0px 6px 24px 6px rgba(39, 243, 169, 0.18);
+}
+.yachai-cta:focus-visible {
+  outline: 2px solid #27F3A9;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(39, 243, 169, 0.2);
+}
+.yachai-cta:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.yachai-cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Botón secundario — sin glow, mismo idioma */
+.yachai-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 22px;
+  background: #0a0a0a;
+  border-radius: 8px;
+  outline: 1px solid #30463C;
+  outline-offset: -1px;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  transition: outline-color 0.2s, color 0.2s;
+}
+.yachai-btn-secondary:hover {
+  outline-color: #27F3A9;
+  color: #27F3A9;
+}
+.yachai-btn-secondary:focus-visible {
+  outline: 2px solid #27F3A9;
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------------- */
+/* FICHA DE SESIÓN — En pantalla: dark theme alineado al shell.        */
+/* En impresión: se invierte a blanco/negro vía @media print abajo.    */
+/* ----------------------------------------------------------------- */
+.ficha-prose {
+  color: #e5e7eb;
+  background: #0a0a0a;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "ss01", "cv11", "tnum";
+  letter-spacing: -0.005em;
+}
+.ficha-prose h1 {
+  @apply text-3xl mt-0 mb-4;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-size: clamp(1.75rem, 2.6vw, 2.15rem);
+}
+.ficha-prose h2 {
+  @apply text-2xl mt-10 mb-4 pb-2 border-b;
+  border-color: #30463C;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.ficha-prose h3 {
+  @apply text-lg mt-7 mb-2;
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.ficha-prose p  { @apply my-3; color: #e5e7eb; line-height: 1.65; }
+.ficha-prose ul { @apply list-disc pl-6 my-3 space-y-1.5; color: #e5e7eb; }
+.ficha-prose ol { @apply list-decimal pl-6 my-3 space-y-1.5; color: #e5e7eb; }
+.ficha-prose li { line-height: 1.6; color: #e5e7eb; }
+.ficha-prose li::marker { color: #27F3A9; }
+.ficha-prose strong { color: #ffffff; @apply font-semibold; }
+.ficha-prose em { color: #27F3A9; @apply not-italic font-medium; }
+.ficha-prose a { color: #27F3A9; text-decoration: underline; text-underline-offset: 2px; }
+.ficha-prose code {
+  background: #111111;
+  color: #27F3A9;
+  padding: 0.1em 0.4em;
+  border-radius: 0.3rem;
+  font-size: 0.9em;
+}
+.ficha-prose blockquote {
+  border: 1px solid rgba(39, 243, 169, 0.35);
+  background: rgba(39, 243, 169, 0.06);
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.5rem;
+  font-style: italic;
+  color: #cbd5e1;
+  margin: 1rem 0;
+}
+.ficha-prose table {
+  @apply w-full border-collapse my-4 text-sm;
+}
+.ficha-prose th, .ficha-prose td {
+  border: 1px solid #30463C;
+  @apply px-3 py-2 text-left align-top;
+  color: #e5e7eb;
+}
+.ficha-prose th {
+  background: #111111;
+  color: #ffffff;
+  @apply font-semibold;
+}
+.ficha-prose tbody tr:nth-child(odd) td {
+  background: rgba(39, 243, 169, 0.025);
+}
+.ficha-prose hr { @apply my-6; border-color: #30463C; }
+
+@media (prefers-reduced-motion: reduce) {
+  .yachai-working,
+  .yachai-progress-bar { animation: none !important; }
+  .yachai-cta,
+  .yachai-btn-secondary,
+  .yachai-input { transition: none !important; }
+  .shader-bg { display: none !important; }
+}
+
+@media print {
+  body { background: white !important; color: black !important; }
+  .no-print { display: none !important; }
+  .ficha-screen-shell {
+    background: white !important;
+    outline: none !important;
+    padding: 0 !important;
+  }
+  .ficha-prose,
+  .ficha-prose p,
+  .ficha-prose li,
+  .ficha-prose ul,
+  .ficha-prose ol {
+    color: black !important;
+    background: white !important;
+    font-size: 11pt;
+  }
+  .ficha-prose,
+  .ficha-prose h1,
+  .ficha-prose h2,
+  .ficha-prose h3 {
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif !important;
+  }
+  .ficha-prose h1,
+  .ficha-prose h2,
+  .ficha-prose h3,
+  .ficha-prose strong { color: black !important; }
+  .ficha-prose h1 {
+    font-size: 18pt;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+  .ficha-prose h2 {
+    font-size: 13pt;
+    page-break-after: avoid;
+    border-color: #cbd5e1 !important;
+  }
+  .ficha-prose h3 { font-size: 11pt; page-break-after: avoid; }
+  .ficha-prose em { color: #475569 !important; font-style: italic !important; }
+  .ficha-prose li::marker { color: black !important; }
+  .ficha-prose a { color: black !important; text-decoration: underline; }
+  .ficha-prose code { background: #f1f5f9 !important; color: black !important; }
+  .ficha-prose blockquote {
+    border: 1px solid #cbd5e1 !important;
+    background: #f8fafc !important;
+    color: #1f2937 !important;
+  }
+  .ficha-prose table { page-break-inside: avoid; }
+  .ficha-prose th, .ficha-prose td {
+    border-color: #cbd5e1 !important;
+    background: white !important;
+    color: black !important;
+  }
+  .ficha-prose th { background: #f1f5f9 !important; }
+  .ficha-prose tbody tr:nth-child(odd) td { background: white !important; }
+  @page { margin: 1.6cm 1.8cm; }
+}

@@ -1,0 +1,39 @@
+# dependencies
+node_modules
+.pnp
+.pnp.*
+
+# next.js
+.next/
+out/
+build/
+
+# env
+.env
+.env.local
+.env*.local
+
+# misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code local state (skills, pinned shortcuts)
+.claude/
+.agents/
+skills-lock.json
+
+# ENDO/ENDI raw datasets — keep PDFs (cuestionarios, fichas tecnicas) only
+# .dta and .sav exceed GitHub's 100MB limit and are reference data, not code
+*.dta
+*.sav
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
