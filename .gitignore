@@ -37,3 +37,19 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+
+# Repository-maintained Impeccable and its pinned provider shortcuts
+!.agents/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/impeccable/
+!.agents/skills/audit/
+!.agents/skills/critique/
+!.claude/
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/impeccable
+!.claude/skills/audit
+!.claude/skills/critique
